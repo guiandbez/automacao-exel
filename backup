@@ -1,0 +1,36 @@
+import openpyxl
+import os
+
+# Caminho do arquivo na pasta do OneDrive (já sincroniza automaticamente)
+caminho = os.path.expanduser("~/OneDrive/Documentos/MeuArquivo.xlsx")
+
+# Se o arquivo já existe, abre. Se não, cria um novo.
+if os.path.exists(caminho):
+    wb = openpyxl.load_workbook(caminho)
+else:
+    wb = openpyxl.Workbook()
+
+ws = wb.active
+
+# ---- Preencha o que precisa aqui ----
+
+ws["A1"] = "Nome"
+ws["B1"] = "Valor"
+ws["A2"] = "Produto X"
+ws["B2"] = 150.00
+
+# Se quiser adicionar várias linhas de uma vez:
+dados = [
+    ["João",   35, "SP"],
+    ["Maria",  28, "RJ"],
+    ["Carlos", 42, "MG"],
+]
+
+for i, linha in enumerate(dados, start=3):
+    for j, valor in enumerate(linha):
+        ws.cell(row=i, column=j + 1, value=valor)
+
+# Salva
+wb.save(caminho)
+
+print("Arquivo salvo e sincronizado no OneDrive!")
